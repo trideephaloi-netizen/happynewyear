@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy New Year Love</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: rgba(12, 18, 40, 0.9);
+      --accent: #ffb300;
+      --accent2: #ff3b6c;
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --glass: rgba(255, 255, 255, 0.09);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --shadow-glow: 0 0 30px rgba(255, 179, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #1b1f3b 0%, var(--bg) 45%, #020617 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background stars and fireworks */
+    .stars {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.3) 0, transparent 50%),
+        radial-gradient(circle at 80% 10%, rgba(255,255,255,0.25) 0, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.2) 0, transparent 55%);
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: -3;
+      animation: twinkle 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.1; filter: hue-rotate(0deg); }
+      100% { opacity: 0.35; filter: hue-rotate(25deg); }
+    }
+
+    .fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 0 rgba(255,255,255,0.9),
+        0 0 20px 6px rgba(255,126,95,0.7);
+      animation: explode 2.8s ease-out infinite;
+    }
+
+    .firework:nth-child(1) { top: 70%; left: 20%; animation-delay: 0s; }
+    .firework:nth-child(2) { top: 15%; left: 60%; animation-delay: 0.8s; }
+    .firework:nth-child(3) { top: 30%; left: 15%; animation-delay: 1.6s; }
+    .firework:nth-child(4) { top: 45%; left: 80%; animation-delay: 2s; }
+
+    @keyframes explode {
+      0%   { transform: scale(0); opacity: 1; }
+      50%  { transform: scale(1.8); opacity: 0.8; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* Page layout */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at bottom, rgba(255, 59, 108, 0.1) 0, transparent 55%);
+      z-index: -1;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.4rem 3.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: fadeDown 1.4s ease-out;
+    }
+
+    header h1 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(120deg, #ffde8a, #ff3b6c, #9f7aea);
+      background-clip:text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 28px rgba(255, 255, 255, 0.4);
+    }
+
+    header p {
+      margin-top: 0.7rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .floating-heart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent2), #db2777);
+      color: white;
+      font-size: 1.2rem;
+      margin-top: 0.9rem;
+      box-shadow: 0 0 18px rgba(248, 113, 113, 0.7);
+      animation: floatHeart 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px) scale(1.03); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Central wish card */
+    .hero-card {
+      position: relative;
+      margin: 0 auto 2.5rem;
+      max-width: 700px;
+      padding: 2.3rem 1.7rem 2.1rem;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 0 40px rgba(15, 23, 42, 0.9),
+        0 0 35px rgba(248, 250, 252, 0.08);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+      animation: popIn 1.1s ease-out 0.2s backwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 184, 108, 0.9), transparent 60%);
+      opacity: 0.12;
+      filter: blur(2px);
+      z-index: -1;
+    }
+
+    .hero-card::before { top: -60px; left: -40px; }
+    .hero-card::after  { bottom: -60px; right: -20px; background: radial-gradient(circle, rgba(244, 114, 182, 0.95), transparent 60%); }
+
+    .hero-top {
+      display: flex;
+      gap: 1.1rem;
+      align-items: center;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 30% 20%, #f97316, #581c87);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-text h2 {
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-text span {
+      display: inline-block;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-main-text {
+      margin-top: 0.7rem;
+      line-height: 1.6;
+      font-size: 0.98rem;
+      color: #e5e7eb;
+    }
+
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-top: 1.7rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag-pill {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.2);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #a5f3fc;
+    }
+
+    .hero-year {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-shadow: 0 0 15px rgba(245, 158, 11, 0.7);
+    }
+
+    /* Spotify section */
+    .section {
+      margin-bottom: 2.6rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .spotify-wrapper {
+      background: var(--card-bg);
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 1rem;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+      backdrop-filter: blur(16px);
+      animation: fadeUp 1.1s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .spotify-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+    }
+
+    iframe {
+      border-radius: 12px;
+    }
+
+    /* Memory cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .memory-card {
+      position: relative;
+      padding: 1.2rem 1rem 1.1rem;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      backdrop-filter: blur(10px);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.2s ease, background 0.28s ease;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .memory-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 160deg, rgba(251, 191, 36, 0.18), rgba(244, 114, 182, 0.22), transparent, transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.95);
+      border-color: rgba(251, 191, 36, 0.85);
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    .memory-card:hover::before {
+      opacity: 0.9;
+    }
+
+    .memory-label {
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent2);
+      margin-bottom: 0.4rem;
+    }
+
+    .memory-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .memory-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .memory-meta {
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      color: #cbd5f5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0.9;
+    }
+
+    /* Journey timeline */
+    .timeline {
+      margin-top: 0.8rem;
+      padding: 1.4rem 1rem 1.6rem;
+      border-radius: 24px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 15% 20%, rgba(251, 191, 36, 0.12), transparent 60%),
+                        radial-gradient(circle at 80% 80%, rgba(244, 114, 182, 0.12), transparent 60%);
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148,163,184,0.8) transparent;
+    }
+
+    .timeline-row::-webkit-scrollbar {
+      height: 6px;
+    }
+    .timeline-row::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .timeline-row::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.7);
+      border-radius: 999px;
+    }
+
+    .month-card {
+      min-width: 140px;
+      border-radius: 18px;
+      padding: 0.85rem 0.7rem 0.9rem;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .month-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(251, 191, 36, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .month-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 191, 36, 0.9);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
+    }
+
+    .month-card:hover::after {
+      opacity: 1;
+    }
+
+    .month-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+      color: #fef3c7;
+    }
+
+    .month-tagline {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      margin-bottom: 0.3rem;
+    }
+
+    .month-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.8rem;
+      gap: 0.4rem;
+    }
+
+    .timeline-header span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Footer note */
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      opacity: 0.9;
+      padding-bottom: 1rem;
+    }
+    .flip-card{
+      perspective: 1200px;
+      max-width: 420px;
+      margin: 0 auto;
+    } 
+    .flip-inner {
+       position: relative;
+       width: 100%;
+       min-height: 260px;
+       transform-style: preserve-3d;
+       transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+       cursor: pointer;
+    }
+    .flip-card.flip .flip-inner{
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+       position: absolute;
+       inset: 0;
+       border-radius: 26px;
+        padding: 1.6rem 1.4rem;
+       backface-visibility: hidden;
+       background: rgba(15, 23, 42, 0.92);
+       border: 1px solid rgba(251, 191, 36, 0.6);
+       backdrop-filter: blur(16px);
+        box-shadow: 0 0 30px rgba(251, 191, 36, 0.35);
+    }
+    .flip-front {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+       text-align: center;
+    }  
+    .flip-front h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+       color: var(--accent);
+    }
+    .flip-front p {
+      font-size: 0.85rem;
+       color: var(--muted);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+       overflow-y: auto;
+    }
+
+    .flip-back h4 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #fde68a;
+    }
+
+    .flip-back p {
+     font-size: 0.85rem;
+      line-height: 1.6;
+      color: #e5e7eb;
+    }
+
+    .flip-hint {
+      margin-top: 0.8rem;
+      font-size: 0.7rem;
+       letter-spacing: 0.12em;
+     color: #a5f3fc;
+      text-transform: uppercase;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .photo-grid img {
+     width: 100%;
+     aspect-ratio: 1 / 1.25;
+     object-fit: cover;
+     border-radius: 22px;
+     border: 1px solid rgba(251, 191, 36, 0.6);
+     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.8);
+     transition: transform 0.35s ease, box-shadow 0.35s ease;
+     cursor: pointer;
+    }
+
+    .photo-grid img:hover {
+     transform: scale(1.04);
+     box-shadow: 0 0 35px rgba(251, 191, 36, 0.6);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 1.6rem 1.1rem 1.4rem;
+        border-radius: 22px;
+      }
+      .hero-top {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .hero-avatar {
+        width: 56px;
+        height: 56px;
+        font-size: 1.4rem;
+      }
+      .timeline-row {
+        grid-template-columns: repeat(4, minmax(140px, 1fr));
+      }
+      
+    }
+
+  </style>
+</head>
+<body>
+ <script>
+  const correctPassword = "Munu";
+  const userPassword = prompt("Before you enter…\nWhat do I call you? 💛");
+
+  if (userPassword !== correctPassword) {
+    document.body.innerHTML = `
+      <div style="
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        background:#050816;
+        color:#f9fafb;
+        font-family:Poppins, sans-serif;
+        text-align:center;
+      ">
+        <p>Some things are meant for just one heart 💫</p>
+      </div>
+    `;
+  }
+</script>
+
+  <!-- Soft background layers -->
+  <div class="stars"></div>
+  <div class="fireworks">
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    
+  </div>
+  <div class="overlay"></div>
+
+  <main>
+    <header>
+      <h1>HAPPY NEW YEAR</h1>
+      <p>Here is a little universe of us, made just for the very first midnight of this year together.</p>
+      <div class="floating-heart">♥</div>
+    </header>
+
+    <!-- Center wish card -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="hero-avatar">
+          ✨
+        </div>
+        <div class="hero-text">
+          <h2>To my favorite person</h2>
+          <span>New Year, same you, even more love.</span>
+          <p class="hero-main-text">
+            When the clock hits midnight, the only wish that truly matters is you.  
+            Thank you for turning ordinary days into fireworks and quiet nights into home.  
+            This year, every month is a promise to love you a little deeper than the last.
+          </p>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-tags">
+          <span class="tag-pill">New beginning</span>
+          <span class="tag-pill">Always us</span>
+          <span class="tag-pill">2025 story</span>
+        </div>
+        <div class="hero-year">
+          2025 ✧
+        </div>
+      </div>
+    </section>
+
+    <!-- Spotify mood -->
+    <section class="section">
+      <h2 class="section-title"></h2>
+      <p class="section-subtitle">Hit play and read this page while our soundtrack plays in the background.</p>
+
+      <div class="spotify-wrapper">
+        <!-- Replace src with your playlist/track embed from Spotify -->
+        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5rgW31cES7jErC31a9AOJ8?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        
+      </div>
+    </section>
+
+    <!-- Memory cards -->
+    <section class="section">
+      <h2 class="section-title">Little Cards of Us</h2>
+      <p class="section-subtitle">Each card can be a screenshot, a message, or a line that reminds us of a moment.</p>
+
+      <div class="cards-grid">
+        <article class="memory-card">
+          <div class="memory-label">First call</div>
+          <div class="memory-title">The first glimpse your voice</div>
+          <p class="memory-text">
+            That one conversation where time disappeared and “strangers” quietly turned into something much more.
+          </p>
+          <div class="memory-meta">
+            <span>♥</span>
+          </div>
+        </article>
+
+       
+
+        <article class="memory-card">
+          <div class="memory-label">Safe place</div>
+          <div class="memory-title">Your “it’ll be okay”</div>
+          <p class="memory-text">
+            Every time the world felt heavy, your words made it lighter and reminded me I was never alone.
+          </p>
+          <div class="memory-meta">
+            <span></span>
+            <span>🫶</span>
+          </div>
+        </article>
+
+        <article class="memory-card">
+          <div class="memory-label">Future note</div>
+          <div class="memory-title">Read this next New Year</div>
+          <p class="memory-text">
+            This will be a message from us till next year to make more memory, laugh more and love more.
+          </p>
+          <div class="memory-meta">
+            <span>One promise not to leave you</span>
+            <span>⏳</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section">
+        <h2 class="section-title">A Letter Just for you...</h2>
+        <p class="section-subtitle">
+            This is a letter meant to be opened slowly — just like us.
+        </p>
+       <div class="flip-card" onclick="this.classList.toggle('flip')">
+  <div class="flip-inner">
+
+    <div class="flip-face flip-front">
+      <h3>Open When You’re Ready 💛</h3>
+      <p>
+        There are words I don't always say out loud,<br>
+        so I kept them here.
+      </p>
+      <div class="flip-hint">Tap to open</div>
+    </div>
+
+    <div class="flip-face flip-back">
+      <h4>My Pasandida Woman,</h4>
+      <p>
+        From the 4th of February, our story quietly began exchanging numbers,
+        meeting at the mandir, and turning simple talks into the most joyful
+        conversations. What started so naturally soon became something I truly
+        cherished.<br><br>
+
+        Celebrating your first birthday together was special for me, and like
+        any real journey, we had our small disagreements and one-day fights.
+        But every time, we chose understanding over ego and stayed.<br><br>
+
+        July tested us the most. We almost lost everything, tried to convince
+        ourselves to feel nothing, and even decided on no contact. But destiny
+        had other plans. When I reached out the very next day, I realized you
+        had missed me too just like I missed you. From that moment, we came
+        back stronger, with deeper love and clearer hearts, and that’s when we
+        truly began.<br><br>
+
+        As this New Year arrives, I don’t wish for perfection I wish for us.
+        More love, more patience, more laughter, and many more moments where we
+        choose each other, no matter what.<br><br>
+
+        Thank you for being my journey, my comfort, and my choice.<br><br>
+        
+      <strong>I LOVE YOU ❤️</strong><br><br>
+      
+
+        <strong>Happy New Year, my love ❤️</strong>
+      </p>
+    </div>
+
+  </div>
+</div>
+     <section class="section">
+  <h2 class="section-title"></h2>
+  <p class="section-subtitle">
+    Just a few frames that make my heart feel at home.
+  </p>
+
+  <div class="photo-grid">
+    <img src="images/her1.jpeg" alt="">
+    <img src="images/her2.jpeg" alt="">
+    <img src="images/her3.jpeg" alt="">
+    <img src="images/her4.jpeg" alt="">
+    <img src="images/her5.jpeg" alt="">
+    <img src="images/her6.jpeg" alt="">
+  </div>
+</section>
+
+    <!-- Journey timeline Feb–Dec -->
+    <section class="section">
+      <h2 class="section-title">Our Journey till now</h2>
+      <p class="section-subtitle">From February to December, a small calendar of how we grew, laughed, and loved.</p>
+
+      <div class="timeline">
+        <div class="timeline-header">
+          <strong>Time line</strong>
+          <span></span>
+        </div>
+        <div class="timeline-row">
+          <div class="month-card">
+            <div class="month-name">February</div>
+            <div class="month-tagline">The “hi” that started</div>
+            <p class="month-note">
+              First conversations, shy smiles, and the feeling that this might be the start of something rare.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">March</div>
+            <div class="month-tagline">Late night talks</div>
+            <p class="month-note">
+              Sleep schedules broken, hearts wide open, every message ending with “just five more minutes”.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">April</div>
+            <div class="month-tagline">Comfort zone</div>
+            <p class="month-note">
+              The more familiar your voice became, the more it felt like home and my favorite part of the day.
+
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">May</div>
+            <div class="month-tagline">Tiny memories</div>
+            <p class="month-note">
+              Little dates, shared songs, and memories that felt simple but meant everything.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">June</div>
+            <div class="month-tagline">Knowing each other</div>
+            <p class="month-note">
+              Our little secrets, small gossips, more late night talks.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">July</div>
+            <div class="month-tagline">Us vs. distance</div>
+            <p class="month-note">
+              The month where I almost lost you, but our willingness made us stay.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">August</div>
+            <div class="month-tagline">Growing together</div>
+            <p class="month-note">
+              Learning each other’s moods, fears, and dreams, and loving all of it a little more.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">September</div>
+            <div class="month-tagline">Our safe rhythm</div>
+            <p class="month-note">
+              Good morning texts, good night calls, more love, and a routine that felt like our own little world.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">October</div>
+            <div class="month-tagline">Magic in ordinary</div>
+            <p class="month-note">
+              Random photos and small moments that turned into favorite memories.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">November</div>
+            <div class="month-tagline">Stronger than before</div>
+            <p class="month-note">
+              Weathering the tough days, understanding better, loving kinder, holding on tighter.
+            </p>
+          </div>
+
+          <div class="month-card">
+            <div class="month-name">December</div>
+            <div class="month-tagline">New year, same us</div>
+            <p class="month-note">
+              Looking back at our journey and smiling, knowing that this is just the beginning.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built for you, so one day we can scroll this page and say,  
+      “This is where our forever started.”
+    </footer>
+  </main>
+</body>
+</html>
